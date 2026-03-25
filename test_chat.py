@@ -158,7 +158,7 @@ def main():
                 response = orchestrator.handle_chat(user_input, session_id=session_id)
                 latency = time.perf_counter() - t0
 
-                route = "analysis" if orchestrator._route(user_input) == "analysis" else "chat"
+                route = "analysis" if orchestrator.route(user_input) == "analysis" else "chat"
                 metrics.record(route, latency, len(response))
 
                 sys.stdout.write("\033[K") 

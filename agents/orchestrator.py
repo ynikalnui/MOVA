@@ -30,7 +30,7 @@ class Orchestrator:
         except Exception:
             return "chat"
 
-    def handle_chat(self, user_message: str, history: list) -> str:
+    def process_chat(self, user_message: str, history: list) -> str:
         messages = [CHAT_PROMPT] + history + [HumanMessage(content=user_message)]
         return self.router_llm.invoke(messages).content
 
@@ -38,7 +38,7 @@ class Orchestrator:
         history = self.memory_store.get(session_id, [])
 
         if self.route(user_message) == "chat":
-            response = self.handle_chat(user_message, history)
+            response = self.process_chat(user_message, history)
         else:
             response = self.agent.handle_message(user_message, history)
 
